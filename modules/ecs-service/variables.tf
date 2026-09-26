@@ -132,3 +132,16 @@ variable "autoscaling_max_tasks" {
   type        = number
   default     = 4
 }
+
+variable "efs_volumes" {
+  description = "EFS volumes to mount into the service container (see module.efs). Each entry adds a task-level `volume` (efs_volume_configuration) plus a matching `mountPoints` entry on the container. IMPORTANT: because container_definitions changes are ignored by this module after creation (see README), Terraform can only apply this list before the very first CI/CD deploy of the service; retrofitting an already-deployed service requires the one-time bootstrap described in the README."
+  type = list(object({
+    name            = string
+    file_system_id  = string
+    access_point_id = string # set to "" to mount the file system root without an Access Point
+    root_directory  = string # ignored when access_point_id is set; "/" is used when left empty
+    container_path  = string
+    read_only       = bool
+  }))
+  default = []
+}

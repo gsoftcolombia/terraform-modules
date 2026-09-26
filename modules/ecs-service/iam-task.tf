@@ -35,6 +35,7 @@ resource "aws_iam_policy" "task" {
           Resource = "arn:aws:ssm:${local.aws_region}:${local.account_id}:parameter/${var.environment}/app/${var.name_prefix}-${var.service_name}/*"
         }
       ],
+      local.efs_iam_statements,
       var.additional_policy_statements
     )
   })
