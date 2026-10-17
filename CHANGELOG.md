@@ -12,6 +12,9 @@ All notable changes to this project will be documented in this file.
   persistent volumes" section in the module README for the bootstrap caveat caused by the
   `container_definitions` `ignore_changes` lifecycle rule.
 
+- `module.ecs-service`: new `load_balancer_arn` output, so callers can attach resources such as an
+  AWS WAF Web ACL association to the service's ALB.
+
 ### Fixed
 - `module.ecs-capacity-provider`: increased `http_put_response_hop_limit` from 1 to 2. With hop limit 1, containers on the ECS EC2 instances could not reach the instance metadata service through the docker bridge network hop, causing `401 Unauthorized` errors when retrieving instance profile credentials (e.g. AWS SES send failures).
 
