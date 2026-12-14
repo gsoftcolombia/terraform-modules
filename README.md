@@ -12,6 +12,22 @@ We use long-lived release branches to manage breaking changes independently:
 
 Each branch has its own maintenance lifecycle and deprecation timeline.
 
+## External Module Versions
+
+External modules are pinned to full Git commit SHAs, with their corresponding
+release versions recorded next to the sources:
+
+| Module | Version | Commit SHA |
+| --- | --- | --- |
+| [ECR](https://github.com/terraform-aws-modules/terraform-aws-ecr) | v1.7.1 | `c15cb78294a712f69e98fd2caeb01ca272f4c9bf` |
+| [ECS](https://github.com/terraform-aws-modules/terraform-aws-ecs) | v5.11.4 | `3b70e1e46e1b96a2da7fbfe6e2c11d44009607f1` |
+| [Autoscaling](https://github.com/terraform-aws-modules/terraform-aws-autoscaling) | v8.0.1 | `72561e6e0062a3a57b13fc759d358012ecc9bef8` |
+| [Security group](https://github.com/terraform-aws-modules/terraform-aws-security-group) | v5.2.0 | `eb9fb97125c6fd9556287193150a628cdddf5c4d` |
+| [VPC](https://github.com/terraform-aws-modules/terraform-aws-vpc) | v5.13.0 | `e226cc15a7b8f62fd0e108792fea66fa85bcb4b9` |
+| [Aurora](https://github.com/terraform-aws-modules/terraform-aws-rds-aurora) | v9.13.0 | `592cb15809bde8eed2a641ba5971ec665c9b4397` |
+
+Review and update the version, SHA, and this table together when upgrading.
+
 ## How to Contribute Changes
 
 1. Identify which major version branch your changes target (e.g., `v1.x`)

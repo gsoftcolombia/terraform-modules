@@ -15,8 +15,8 @@ resource "aws_ecs_capacity_provider" "this" {
 }
 
 module "autoscaling" {
-  source  = "terraform-aws-modules/autoscaling/aws"
-  version = "~> 8.0.0"
+  # terraform-aws-modules/autoscaling/aws v8.0.1
+  source = "git::https://github.com/terraform-aws-modules/terraform-aws-autoscaling.git?ref=72561e6e0062a3a57b13fc759d358012ecc9bef8"
 
   name = "${var.name_prefix}-${var.name}-asg"
 
@@ -72,8 +72,8 @@ module "autoscaling" {
 }
 
 module "autoscaling_sg" {
-  source  = "terraform-aws-modules/security-group/aws"
-  version = "~> 5.2.0"
+  # terraform-aws-modules/security-group/aws v5.2.0
+  source = "git::https://github.com/terraform-aws-modules/terraform-aws-security-group.git?ref=eb9fb97125c6fd9556287193150a628cdddf5c4d"
 
   name         = "${var.name_prefix}-sg"
   description  = "${var.name_prefix} Security Group"

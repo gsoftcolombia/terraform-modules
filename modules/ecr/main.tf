@@ -3,8 +3,8 @@ locals {
   account_id = data.aws_caller_identity.current.account_id
 }
 module "ecr" {
-  source  = "terraform-aws-modules/ecr/aws"
-  version = "~> 1.0"
+  # terraform-aws-modules/ecr/aws v1.7.1
+  source = "git::https://github.com/terraform-aws-modules/terraform-aws-ecr.git?ref=c15cb78294a712f69e98fd2caeb01ca272f4c9bf"
 
   for_each = var.ecr_repositories
 

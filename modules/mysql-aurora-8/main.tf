@@ -1,5 +1,6 @@
 module "dbcluster" {
-  source = "terraform-aws-modules/rds-aurora/aws"
+  # terraform-aws-modules/rds-aurora/aws v9.13.0
+  source = "git::https://github.com/terraform-aws-modules/terraform-aws-rds-aurora.git?ref=592cb15809bde8eed2a641ba5971ec665c9b4397"
 
   allow_major_version_upgrade                   = false
   apply_immediately                             = true

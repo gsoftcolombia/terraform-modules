@@ -1,6 +1,6 @@
 module "main_vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "~> 5.13.0"
+  # terraform-aws-modules/vpc/aws v5.13.0
+  source = "git::https://github.com/terraform-aws-modules/terraform-aws-vpc.git?ref=e226cc15a7b8f62fd0e108792fea66fa85bcb4b9"
 
   name = "${var.name_prefix}-vpc"
   cidr = var.cidr_range
